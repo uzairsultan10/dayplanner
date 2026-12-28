@@ -1,0 +1,36 @@
+---
+import type { Option } from '@types';
+
+interface Props {
+  name: string;
+  legend: string;
+  options: Option<string>[];
+  selected: string;
+}
+
+const { name, legend, options, selected } = Astro.props;
+---
+
+<fieldset class="min-w-0">
+  <legend class="mb-1.5 text-xs font-medium uppercase tracking-wide text-zinc-500">
+    {legend}
+  </legend>
+  <div class="inline-flex flex-wrap gap-1 rounded-xl border border-line bg-surface/80 p-1">
+    {
+      options.map((o) => (
+        <label class="relative">
+          <input
+            type="radio"
+            name={name}
+            value={o.value}
+            checked={o.value === selected}
+            class="peer sr-only"
+          />
+          <span class="block cursor-pointer rounded-lg px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:text-zinc-100 peer-checked:bg-accent peer-checked:font-medium peer-checked:text-zinc-950 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+            {o.label}
+          </span>
+        </label>
+      ))
+    }
+  </div>
+</fieldset>

@@ -1,0 +1,58 @@
+---
+// Two states, toggled by src/scripts/transfer-ui.ts:
+//   preview – what was found in the file, plus merge/replace choice
+//   result  – what was imported, plus anything rejected and why
+---
+
+<dialog
+  id="import-dialog"
+  aria-labelledby="import-heading"
+  class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-line bg-surface p-5 text-zinc-100 sm:p-6"
+>
+  <form id="import-form" novalidate>
+    <h2 id="import-heading" class="mb-3 text-lg font-semibold tracking-tight">Import items</h2>
+    <p id="import-summary" class="text-sm text-zinc-300"></p>
+
+    <div id="import-rejected" class="mt-4" hidden>
+      <h3 class="mb-2 text-sm font-medium text-red-300">Rejected items</h3>
+      <ul
+        id="import-rejected-list"
+        class="max-h-48 space-y-1.5 overflow-y-auto rounded-lg border border-line bg-surface-2 p-3 text-sm text-zinc-300"
+      >
+      </ul>
+    </div>
+
+    <fieldset id="import-mode" class="mt-5">
+      <legend class="mb-2 text-sm font-medium text-zinc-200">
+        What should happen to your current items?
+      </legend>
+      <div class="space-y-2">
+        <label
+          class="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-accent"
+        >
+          <input type="radio" name="mode" value="merge" checked class="mt-1 accent-sky-400" />
+          <span class="text-sm">
+            <span class="block font-medium">Merge</span>
+            <span class="text-zinc-400">
+              Keep my current items and add the imported ones. An item with the same ID is skipped.
+            </span>
+          </span>
+        </label>
+        <label
+          class="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-red-400"
+        >
+          <input type="radio" name="mode" value="replace" class="mt-1 accent-red-400" />
+          <span class="text-sm">
+            <span class="block font-medium">Replace</span>
+            <span id="import-replace-hint" class="text-zinc-400"></span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="mt-5 flex justify-end gap-3">
+      <button type="button" id="import-cancel" class="btn-ghost">Cancel</button>
+      <button type="submit" id="import-confirm" class="btn-primary">Import</button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,30 @@
+---
+import Section from './Section.astro';
+import DownloadIcon from '@icons/DownloadIcon.astro';
+import UploadIcon from '@icons/UploadIcon.astro';
+---
+
+<Section
+  id="data"
+  title="Your data"
+  description="Items are stored only in this browser. Export a copy to back them up or move them to another device."
+>
+  <div class="flex flex-wrap gap-3">
+    <button type="button" id="export-btn" class="btn-ghost">
+      <DownloadIcon />
+      Export
+    </button>
+    <button type="button" id="import-btn" class="btn-ghost">
+      <UploadIcon />
+      Import
+    </button>
+    <input
+      id="import-file"
+      type="file"
+      accept="application/json,.json"
+      aria-label="Choose a Day Planner JSON file to import"
+      tabindex="-1"
+      hidden
+    />
+  </div>
+</Section>

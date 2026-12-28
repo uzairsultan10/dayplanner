@@ -1,0 +1,18 @@
+---
+import ItemFields from './ItemFields.astro';
+import Section from './Section.astro';
+import PlusIcon from '@icons/PlusIcon.astro';
+---
+
+<Section id="add" title="Add an item">
+  <form id="add-form" novalidate class="card p-4 sm:p-5">
+    <ItemFields idPrefix="add" wide />
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <button type="submit" class="btn-primary">
+        <PlusIcon />
+        Add item
+      </button>
+      <p id="add-status" role="status" class="text-sm text-zinc-400"></p>
+    </div>
+  </form>
+</Section>

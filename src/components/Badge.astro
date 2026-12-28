@@ -1,0 +1,15 @@
+---
+// Empty badge shell. The planner script fills in the text and tone classes
+// (see BADGE_STYLES in @config) because rows are rendered from localStorage data.
+interface Props {
+  name: 'kind' | 'category';
+}
+
+const { name } = Astro.props;
+---
+
+<span
+  data-badge={name}
+  class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset"
+>
+</span>

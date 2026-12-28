@@ -1,0 +1,51 @@
+---
+import Layout from '@layouts/Layout.astro';
+import SummaryBar from '@components/SummaryBar.astro';
+import ItemForm from '@components/ItemForm.astro';
+import FilterBar from '@components/FilterBar.astro';
+import ItemList from '@components/ItemList.astro';
+import EditDialog from '@components/EditDialog.astro';
+import ImportDialog from '@components/ImportDialog.astro';
+import DataActions from '@components/DataActions.astro';
+import Notice from '@components/Notice.astro';
+import Toast from '@components/Toast.astro';
+import CalendarIcon from '@icons/CalendarIcon.astro';
+import { SITE } from '@config';
+---
+
+<Layout>
+  <header class="mb-8">
+    <h1 class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{SITE.name}</h1>
+    <p class="mt-3 flex items-center gap-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+      <CalendarIcon class="size-7 shrink-0 text-accent sm:size-9" />
+      <span id="today-label">Today</span>
+    </p>
+    <p class="mt-3 text-sm text-zinc-400">{SITE.tagline}</p>
+  </header>
+
+  <Notice />
+
+  <div class="space-y-8">
+    <SummaryBar />
+    <ItemForm />
+    <div class="space-y-6">
+      <FilterBar />
+      <ItemList />
+    </div>
+    <DataActions />
+  </div>
+
+  <EditDialog />
+  <ImportDialog />
+  <Toast />
+
+  <noscript>
+    <p class="mt-8 rounded-xl border border-line p-4 text-sm text-zinc-400">
+      Day Planner needs JavaScript to add and show items.
+    </p>
+  </noscript>
+</Layout>
+
+<script>
+  import '../scripts/main';
+</script>

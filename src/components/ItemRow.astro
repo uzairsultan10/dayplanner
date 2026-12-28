@@ -1,0 +1,66 @@
+---
+// Markup for one item. Rendered once inside a <template>; the planner script
+// clones it for every item and fills in the data-role hooks.
+import Badge from './Badge.astro';
+import ClockIcon from '@icons/ClockIcon.astro';
+import EditIcon from '@icons/EditIcon.astro';
+import TrashIcon from '@icons/TrashIcon.astro';
+---
+
+<li
+  data-row
+  class="card relative overflow-hidden p-3 pl-4 transition-colors before:absolute before:inset-y-0 before:left-0 before:w-1 hover:border-zinc-600 sm:p-4 sm:pl-5"
+>
+  <div class="flex items-start gap-3">
+    <input type="checkbox" data-role="toggle" class="check mt-0.5" />
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span data-role="time" class="inline-flex items-center gap-1.5 tabular-nums" hidden>
+          <ClockIcon class="size-4" />
+          <span data-role="time-text"></span>
+        </span>
+        <p data-role="title" class="min-w-0 break-words font-medium"></p>
+      </div>
+      <div class="mt-2 flex flex-wrap gap-1.5">
+        <Badge name="kind" />
+        <Badge name="category" />
+        <span
+          data-role="overdue-tag"
+          class="inline-flex items-center rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-300 ring-1 ring-red-500/30 ring-inset"
+          hidden
+        >
+          Overdue
+        </span>
+      </div>
+      <p
+        data-role="notes"
+        class="mt-2 whitespace-pre-line break-words text-sm text-zinc-400"
+        hidden
+      >
+      </p>
+    </div>
+    <div data-role="actions" class="-mr-1 flex shrink-0 gap-0.5">
+      <button type="button" data-action="edit" class="icon-btn">
+        <EditIcon class="size-[18px]" />
+        <span class="sr-only" data-role="edit-label">Edit</span>
+      </button>
+      <button type="button" data-action="delete" class="icon-btn hover:text-red-400">
+        <TrashIcon class="size-[18px]" />
+        <span class="sr-only" data-role="delete-label">Delete</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    data-role="confirm"
+    role="group"
+    class="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2"
+    hidden
+  >
+    <p class="mr-auto text-sm text-red-200">Delete this item? This can't be undone.</p>
+    <button type="button" data-action="confirm-delete" class="btn-danger px-3 py-1.5">
+      Yes, delete
+    </button>
+    <button type="button" data-action="cancel-delete" class="btn-ghost px-3 py-1.5">Cancel</button>
+  </div>
+</li>

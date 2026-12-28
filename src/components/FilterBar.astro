@@ -1,0 +1,14 @@
+---
+import FilterGroup from './FilterGroup.astro';
+import { CATEGORY_FILTERS, DEFAULT_FILTERS, VIEWS } from '@config';
+---
+
+<form id="filters" class="flex flex-wrap items-end gap-x-6 gap-y-4" onsubmit="return false">
+  <FilterGroup name="view" legend="View" options={VIEWS} selected={DEFAULT_FILTERS.view} />
+  <FilterGroup
+    name="category"
+    legend="Category"
+    options={CATEGORY_FILTERS}
+    selected={DEFAULT_FILTERS.category}
+  />
+</form>

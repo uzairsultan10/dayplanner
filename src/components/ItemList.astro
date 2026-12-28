@@ -1,0 +1,33 @@
+---
+import ItemRow from './ItemRow.astro';
+import Section from './Section.astro';
+---
+
+<Section id="items" title="Your plan">
+  <div id="item-list" aria-live="polite">
+    <div
+      id="empty-state"
+      class="rounded-2xl border border-dashed border-line px-4 py-10 text-center"
+      hidden
+    >
+      <p id="empty-message" class="text-sm font-medium text-zinc-200"></p>
+      <p id="empty-hint" class="mt-1 text-sm text-zinc-400"></p>
+      <button type="button" id="empty-reset" class="btn-ghost mt-4" hidden>Show everything</button>
+    </div>
+    <div id="groups" class="space-y-8"></div>
+  </div>
+
+  <template id="group-template">
+    <section data-group>
+      <h3 class="mb-3 flex items-baseline gap-2 text-sm font-medium text-zinc-300">
+        <span data-role="group-title"></span>
+        <span data-role="group-sub" class="text-xs font-normal text-zinc-500"></span>
+      </h3>
+      <ul data-role="group-list" class="space-y-2"></ul>
+    </section>
+  </template>
+
+  <template id="row-template">
+    <ItemRow />
+  </template>
+</Section>

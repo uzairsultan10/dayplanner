@@ -1,0 +1,82 @@
+---
+import { CATEGORIES, KINDS, LIMITS } from '@config';
+
+interface Props {
+  /** Prefix for element ids so the add form and edit dialog don't collide. */
+  idPrefix: string;
+  /** Lay kind, category, date and time out on one row (the roomy add form). */
+  wide?: boolean;
+}
+
+const { idPrefix, wide = false } = Astro.props;
+const id = (name: string) => `${idPrefix}-${name}`;
+---
+
+<div class:list={['grid grid-cols-2 gap-4', wide && 'lg:grid-cols-4']}>
+  <div class:list={['col-span-2', wide && 'lg:col-span-4']}>
+    <label for={id('title')} class="field-label">Title</label>
+    <input
+      id={id('title')}
+      data-field="title"
+      type="text"
+      maxlength={LIMITS.title}
+      autocomplete="off"
+      placeholder="e.g. Send the weekly report"
+      aria-describedby={id('title-error')}
+      class="field-control"
+    />
+    <p id={id('title-error')} data-error="title" class="field-error" role="alert" hidden></p>
+  </div>
+
+  <div>
+    <label for={id('kind')} class="field-label">Kind</label>
+    <select id={id('kind')} data-field="kind" class="field-control">
+      {KINDS.map((k) => <option value={k.value}>{k.label}</option>)}
+    </select>
+  </div>
+
+  <div>
+    <label for={id('category')} class="field-label">Category</label>
+    <select id={id('category')} data-field="category" class="field-control">
+      {CATEGORIES.map((c) => <option value={c.value}>{c.label}</option>)}
+    </select>
+  </div>
+
+  <div>
+    <label for={id('date')} class="field-label">Date</label>
+    <input
+      id={id('date')}
+      data-field="date"
+      type="date"
+      aria-describedby={id('date-error')}
+      class="field-control"
+    />
+    <p id={id('date-error')} data-error="date" class="field-error" role="alert" hidden></p>
+  </div>
+
+  <div>
+    <label for={id('time')} class="field-label">
+      Time{' '}<span data-role="time-hint" class="font-normal text-zinc-500">(optional)</span>
+    </label>
+    <input
+      id={id('time')}
+      data-field="time"
+      type="time"
+      aria-describedby={id('time-error')}
+      class="field-control"
+    />
+    <p id={id('time-error')} data-error="time" class="field-error" role="alert" hidden></p>
+  </div>
+
+  <div class:list={['col-span-2', wide && 'lg:col-span-4']}>
+    <label for={id('notes')} class="field-label">
+      Notes <span class="font-normal text-zinc-500">(optional)</span>
+    </label>
+    <textarea
+      id={id('notes')}
+      data-field="notes"
+      rows="2"
+      maxlength={LIMITS.notes}
+      class="field-control resize-y"></textarea>
+  </div>
+</div>

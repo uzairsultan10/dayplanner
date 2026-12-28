@@ -1,0 +1,13 @@
+---
+// Banner for messages the user should see: storage problems, import/export results.
+// Text, tone and visibility are driven by src/scripts/notices.ts.
+---
+
+<div aria-live="polite" aria-atomic="true">
+  <div id="notice" hidden class="mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm">
+    <p id="notice-text" class="min-w-0 flex-1 break-words"></p>
+    <button type="button" id="notice-dismiss" class="btn-ghost px-2.5 py-1 text-xs">
+      Dismiss
+    </button>
+  </div>
+</div>
